@@ -186,8 +186,26 @@ def handle_sort(args):
 
 
 def handle_search(args):
-    """Команда search: временная заглушка."""
-    raise ValueError("команда search пока не реализована")
+    """Ищет значение в массиве, упорядоченном по возрастанию."""
+    arrays.check_search_value(args.value)
+
+    values = read_array(args.input)
+    arrays.check_ascending(values)
+
+    index = arrays.binary_search(values, args.value)
+
+    if index is None:
+        print(
+            f"Значение {args.value} не найдено.",
+            file=sys.stderr,
+        )
+        return 1
+
+    print(
+        f"Значение {args.value} имеет элемент "
+        f"с индексом {index + 1}."
+    )
+    return 0
 
 HANDLERS = {
     "solve": handle_solve,

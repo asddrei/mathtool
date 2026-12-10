@@ -52,3 +52,36 @@ def fill(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
         values.append(random.randint(low, high))
 
     return values
+
+def check_search_value(value):
+    """Проверяет допустимый диапазон искомого значения."""
+    if abs(value) > MAX_SEARCH:
+        raise ValueError(
+            f"модуль искомого значения больше {MAX_SEARCH}"
+        )
+
+def check_ascending(values):
+    """Проверяет, что массив упорядочен по возрастанию."""
+    for i in range(len(values) - 1):
+        if values[i] > values[i + 1]:
+            raise ValueError(
+                "массив не упорядочен по возрастанию"
+            )
+
+def binary_search(values, target):
+    """Возвращает индекс найденного значения или None."""
+    left = 0
+    right = len(values) - 1
+
+    while left <= right:
+        middle = (left + right) // 2
+
+        if values[middle] == target:
+            return middle
+
+        if values[middle] < target:
+            left = middle + 1
+        else:
+            right = middle - 1
+
+    return None
