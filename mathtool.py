@@ -107,12 +107,29 @@ def handle_integrate(args):
     print(f"Значение интеграла: {result:.{series.DIGITS}f}")
     return 0
 
+# ---------- команды обработки массивов ----------
+def handle_fill(args):
+    """Команда fill: временная заглушка."""
+    raise ValueError("команда fill пока не реализована")
+
+
+def handle_sort(args):
+    """Команда sort: временная заглушка."""
+    raise ValueError("команда sort пока не реализована")
+
+
+def handle_search(args):
+    """Команда search: временная заглушка."""
+    raise ValueError("команда search пока не реализована")
 
 HANDLERS = {
     "solve": handle_solve,
     "stats": handle_stats,
-        "series": handle_series,
-            "integrate": handle_integrate,
+    "series": handle_series,
+    "integrate": handle_integrate,
+    "fill": handle_fill,
+    "sort": handle_sort,
+    "search": handle_search,
 }
 
 

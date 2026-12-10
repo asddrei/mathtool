@@ -1,7 +1,7 @@
 """Разбор параметров командной строки (argparse)."""
 import argparse
 
-from calc import integration, series
+from calc import arrays, integration, series, sorting
 
 
 def build_parser():
@@ -44,4 +44,49 @@ def build_parser():
                        help="верхний предел интегрирования (больше нижнего)")
     integ.add_argument("--steps", type=int, required=True,
                        help="число прямоугольников (1..100000)")
+        
+        # fill: создание массива случайных целых чисел
+    fill = commands.add_parser(
+        "fill", help="генерация массива", allow_abbrev=False)
+    fill.add_argument(
+        "-c", "--count", type=int, required=True,
+        help="количество элементов (1..1000000)")
+    fill.add_argument(
+        "--min", type=int, default=arrays.MIN_VALUE,
+        help="нижняя граница значений (по умолчанию -100)")
+    fill.add_argument(
+        "--max", type=int, default=arrays.MAX_VALUE,
+        help="верхняя граница значений (по умолчанию 100)")
+    fill.add_argument(
+        "--seed", type=int,
+        help="начальное значение генератора")
+    fill.add_argument(
+        "-o", "--output",
+        help="выходной файл (без него — вывод на экран)")
+
+    # sort: сортировка массива выбранным методом
+    sort = commands.add_parser(
+        "sort", help="сортировка массива", allow_abbrev=False)
+    sort.add_argument(
+        "-m", "--method", required=True, choices=sorting.METHODS,
+        help="метод сортировки")
+    sort.add_argument(
+        "--order", choices=("asc", "desc"), default="asc",
+        help="направление сортировки (по умолчанию asc)")
+    sort.add_argument(
+        "-i", "--input",
+        help="входной файл (без него — ввод с клавиатуры)")
+    sort.add_argument(
+        "-o", "--output",
+        help="выходной файл (без него — вывод на экран)")
+
+    # search: поиск значения в массиве по возрастанию
+    search = commands.add_parser(
+        "search", help="двоичный поиск значения", allow_abbrev=False)
+    search.add_argument(
+        "-v", "--value", type=int, required=True,
+        help="искомое целое число, модуль не больше 1000")
+    search.add_argument(
+        "-i", "--input",
+        help="входной файл (без него — ввод с клавиатуры)")
     return parser
