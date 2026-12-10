@@ -2,7 +2,7 @@
 import sys
 
 import cli
-from calc import arrays, equation, integration, series, stats
+from calc import arrays, equation, integration, series, sorting, stats
 
 
 # ---------- вспомогательные функции ----------
@@ -172,8 +172,17 @@ def handle_fill(args):
 
 
 def handle_sort(args):
-    """Команда sort: временная заглушка."""
-    raise ValueError("команда sort пока не реализована")
+    """Читает массив, сортирует его и выводит результат."""
+    values = read_array(args.input)
+
+    method = sorting.METHODS[args.method]
+    descending = args.order == "desc"
+
+    method(values, descending)
+
+    output_array(values, args.output)
+    print("Массив отсортирован.")
+    return 0
 
 
 def handle_search(args):
