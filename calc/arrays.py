@@ -1,5 +1,7 @@
 """Операции над массивами целых чисел."""
 
+import random
+
 MIN_VALUE = -100
 MAX_VALUE = 100
 MAX_COUNT = 1_000_000
@@ -23,3 +25,30 @@ def check_values(values):
                 f"значение {value} вне диапазона "
                 f"{MIN_VALUE}..{MAX_VALUE}"
             )
+
+def check_fill_params(count, low, high):
+    """Проверяет количество элементов и границы генерации."""
+    check_count(count)
+
+    if not MIN_VALUE <= low <= MAX_VALUE:
+        raise ValueError(
+            f"нижняя граница вне диапазона {MIN_VALUE}..{MAX_VALUE}"
+        )
+
+    if not MIN_VALUE <= high <= MAX_VALUE:
+        raise ValueError(
+            f"верхняя граница вне диапазона {MIN_VALUE}..{MAX_VALUE}"
+        )
+
+    if low > high:
+        raise ValueError("нижняя граница больше верхней")
+
+def fill(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
+    """Возвращает список случайных целых чисел в заданных границах."""
+    random.seed(seed)
+    values = []
+
+    for _ in range(count):
+        values.append(random.randint(low, high))
+
+    return values

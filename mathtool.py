@@ -160,8 +160,15 @@ def handle_integrate(args):
 
 # ---------- команды обработки массивов ----------
 def handle_fill(args):
-    """Команда fill: временная заглушка."""
-    raise ValueError("команда fill пока не реализована")
+    """Создаёт массив и выводит его на экран или записывает в файл."""
+    arrays.check_fill_params(args.count, args.min, args.max)
+
+    values = arrays.fill(
+        args.count, args.min, args.max, args.seed
+    )
+
+    output_array(values, args.output)
+    return 0
 
 
 def handle_sort(args):
