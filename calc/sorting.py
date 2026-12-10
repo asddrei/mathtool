@@ -52,8 +52,31 @@ def insertion(values, descending=False):
 
         values[j] = current
 
+def counting(values, descending=False):
+    """Сортирует список подсчётом на месте в заданном направлении."""
+    # Подсчитываем количество каждого допустимого значения.
+    counts = [0] * (MAX_VALUE - MIN_VALUE + 1)
+
+    for value in values:
+        counts[value - MIN_VALUE] += 1
+
+    # Выбираем порядок обхода счётчиков.
+    indices = range(len(counts))
+
+    if descending:
+        indices = reversed(indices)
+
+    # Восстанавливаем массив по количеству повторений значений.
+    position = 0
+
+    for index in indices:
+        for _ in range(counts[index]):
+            values[position] = index + MIN_VALUE
+            position += 1
+
 METHODS = {
     "bubble": bubble,
     "selection": selection,
     "insertion": insertion,
+    "counting": counting,
 }
