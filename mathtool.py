@@ -1,5 +1,6 @@
 """Точка входа mathtool: выбор команды, ввод-вывод, коды возврата."""
 import sys
+import time
 
 import cli
 from calc import arrays, equation, integration, series, sorting, stats
@@ -10,6 +11,20 @@ def fmt(value):
     """Число с тремя знаками после запятой; без «-0.000»."""
     text = f"{value:.3f}"
     return "0.000" if text == "-0.000" else text
+
+
+def measure(name, operation, parameters):
+    """Измеряет время операции и возвращает её результат."""
+    start = time.perf_counter()
+    result = operation(*parameters)
+    elapsed = time.perf_counter() - start
+
+    print(
+        f"Время операции {name}: {elapsed:.6f} с",
+        file=sys.stderr,
+    )
+
+    return result
 
 
 def read_array(path=None):
@@ -180,7 +195,11 @@ def handle_sort(args):
     method = sorting.METHODS[args.method]
     descending = args.order == "desc"
 
-    method(values, descending)
+    measure(
+        f"sort ({args.method})",
+        method,
+        [values, descending],
+    )
 
     output_array(values, args.output)
     print("Массив отсортирован.")

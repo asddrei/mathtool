@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated array output files
+/result_*.txt
+/example_sorted.txt
+/seed.txt
+/sorted.txt

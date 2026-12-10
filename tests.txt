@@ -426,7 +426,7 @@ stdin: <пусто>
 stdout: <пусто>
 stderr:
 usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
-mathtool: error: argument command: invalid choice: 'badcmd' (choose from solve, stats, series, integrate, fill, sort, search)
+mathtool: error: argument command: invalid choice: 'badcmd' (choose from 'solve', 'stats', 'series', 'integrate', 'fill', 'sort', 'search')
 Код возврата: 2
  
 Тест 40
@@ -518,7 +518,7 @@ stdin: <пусто>
 stdout: <пусто>
 stderr:
 usage: mathtool series [-h] --func {sqplus,third} (--terms TERMS | --eps EPS)
-mathtool series: error: argument --func: invalid choice: 'foo' (choose from sqplus, third)
+mathtool series: error: argument --func: invalid choice: 'foo' (choose from 'sqplus', 'third')
 Код возврата: 2
  
 Тест 49
@@ -528,7 +528,7 @@ stdout: <пусто>
 stderr:
 usage: mathtool integrate [-h] --func {ratio,root} --from START --to END
                           --steps STEPS
-mathtool integrate: error: argument --func: invalid choice: 'foo' (choose from ratio, root)
+mathtool integrate: error: argument --func: invalid choice: 'foo' (choose from 'ratio', 'root')
 Код возврата: 2
  
 Тест 50
@@ -875,6 +875,13 @@ stderr:
 ============================================================
 ОБРАБОТКА МАССИВОВ: ПРОВЕРКИ ПО ПУНКТУ 3.2
 ============================================================
+После добавления измерения времени поле stderr у выполненной сортировки
+содержит строку «Время операции sort (метод): <время> с».
+<время> — фактическое неотрицательное число с шестью знаками после точки;
+его значение заранее не задаётся. Подсказка ввода и ошибки идут отдельными строками.
+При ошибке записи время выводится перед ошибкой: сортировка уже выполнена.
+Справка и сообщения argparse ниже сверены с Python 3.14.7.
+
 Тесты 1–9 — примеры из таблицы методички.
 Тесты 10–33 — каждый метод в обоих направлениях на готовом, обратном
 и одноэлементном массиве. Повторы совмещены с готовым и обратным порядком.
@@ -919,7 +926,8 @@ stdin: <пусто>
 stdout:
 -76 -5 24 43 81
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (bubble): <время> с
 Код возврата: 0
 
 
@@ -930,7 +938,8 @@ stdin: <пусто>
 stdout:
 Записано элементов: 5 в файл example_sorted.txt
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (selection): <время> с
 Код возврата: 0
 Содержимое example_sorted.txt:
 -76 -5 24 43 81
@@ -943,7 +952,8 @@ stdin: <пусто>
 stdout:
 -76 -5 24 43 81
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (insertion): <время> с
 Код возврата: 0
 
 
@@ -954,7 +964,8 @@ stdin: <пусто>
 stdout:
 81 43 24 -5 -76
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (counting): <время> с
 Код возврата: 0
 
 
@@ -995,7 +1006,8 @@ stdin: <пусто>
 stdout:
 -2 1 1 3
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (bubble): <время> с
 Код возврата: 0
 
 
@@ -1006,7 +1018,8 @@ stdin: <пусто>
 stdout:
 3 1 1 -2
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (bubble): <время> с
 Код возврата: 0
 
 
@@ -1017,7 +1030,8 @@ stdin: <пусто>
 stdout:
 -2 1 1 3
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (selection): <время> с
 Код возврата: 0
 
 
@@ -1028,7 +1042,8 @@ stdin: <пусто>
 stdout:
 3 1 1 -2
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (selection): <время> с
 Код возврата: 0
 
 
@@ -1039,7 +1054,8 @@ stdin: <пусто>
 stdout:
 -2 1 1 3
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (insertion): <время> с
 Код возврата: 0
 
 
@@ -1050,7 +1066,8 @@ stdin: <пусто>
 stdout:
 3 1 1 -2
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (insertion): <время> с
 Код возврата: 0
 
 
@@ -1061,7 +1078,8 @@ stdin: <пусто>
 stdout:
 -2 1 1 3
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (counting): <время> с
 Код возврата: 0
 
 
@@ -1072,7 +1090,8 @@ stdin: <пусто>
 stdout:
 3 1 1 -2
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (counting): <время> с
 Код возврата: 0
 
 
@@ -1083,7 +1102,8 @@ stdin: <пусто>
 stdout:
 -2 1 1 3
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (bubble): <время> с
 Код возврата: 0
 
 
@@ -1094,7 +1114,8 @@ stdin: <пусто>
 stdout:
 3 1 1 -2
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (bubble): <время> с
 Код возврата: 0
 
 
@@ -1105,7 +1126,8 @@ stdin: <пусто>
 stdout:
 -2 1 1 3
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (selection): <время> с
 Код возврата: 0
 
 
@@ -1116,7 +1138,8 @@ stdin: <пусто>
 stdout:
 3 1 1 -2
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (selection): <время> с
 Код возврата: 0
 
 
@@ -1127,7 +1150,8 @@ stdin: <пусто>
 stdout:
 -2 1 1 3
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (insertion): <время> с
 Код возврата: 0
 
 
@@ -1138,7 +1162,8 @@ stdin: <пусто>
 stdout:
 3 1 1 -2
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (insertion): <время> с
 Код возврата: 0
 
 
@@ -1149,7 +1174,8 @@ stdin: <пусто>
 stdout:
 -2 1 1 3
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (counting): <время> с
 Код возврата: 0
 
 
@@ -1160,7 +1186,8 @@ stdin: <пусто>
 stdout:
 3 1 1 -2
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (counting): <время> с
 Код возврата: 0
 
 
@@ -1175,6 +1202,7 @@ stdout:
 Массив отсортирован.
 stderr:
 Введите целые числа. Для завершения — пустая строка:
+Время операции sort (bubble): <время> с
 Код возврата: 0
 
 
@@ -1185,7 +1213,8 @@ stdin: <пусто>
 stdout:
 7
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (bubble): <время> с
 Код возврата: 0
 
 
@@ -1196,7 +1225,8 @@ stdin: <пусто>
 stdout:
 7
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (selection): <время> с
 Код возврата: 0
 
 
@@ -1207,7 +1237,8 @@ stdin: <пусто>
 stdout:
 7
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (selection): <время> с
 Код возврата: 0
 
 
@@ -1218,7 +1249,8 @@ stdin: <пусто>
 stdout:
 7
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (insertion): <время> с
 Код возврата: 0
 
 
@@ -1229,7 +1261,8 @@ stdin: <пусто>
 stdout:
 7
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (insertion): <время> с
 Код возврата: 0
 
 
@@ -1240,7 +1273,8 @@ stdin: <пусто>
 stdout:
 7
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (counting): <время> с
 Код возврата: 0
 
 
@@ -1251,7 +1285,8 @@ stdin: <пусто>
 stdout:
 7
 Массив отсортирован.
-stderr: <пусто>
+stderr:
+Время операции sort (counting): <время> с
 Код возврата: 0
 
 
@@ -1332,6 +1367,78 @@ stderr:
 stdin: <пусто>
 stdout: <пусто>
 stderr:
+Время операции sort (bubble): <время> с
 ОШИБКА: файл не открывается: calc
 Код возврата: 1
 calc — существующий каталог, а не выходной файл.
+
+
+============================================================
+СРАВНЕНИЕ ВРЕМЕНИ СОРТИРОВОК — ПУНКТ 3.3
+============================================================
+Дата: 10.12.2026. Python 3.14.7 (CPython).
+Система: Windows-11-10.0.26200-SP0.
+Все запуски выполнены последовательно из командной строки без отладчика.
+Диапазон значений: -100..100; seed: 1; направление: asc.
+Каждый запуск заново читает исходный файл и записывает результат через --output.
+Время взято из stderr функции measure с time.perf_counter().
+В замер входит только сортировка; чтение, проверки, запись и печать исключены.
+Единица времени — секунда. Среднее = (t1 + t2 + t3) / 3.
+
+Создание исходных файлов:
+python mathtool.py fill -c 1000 --seed 1 -o data_1000.txt
+python mathtool.py fill -c 3000 --seed 1 -o data_3000.txt
+python mathtool.py fill -c 10000 --seed 1 -o data_10000.txt
+
+Команды замеров: каждую строку выполнить три раза.
+python mathtool.py sort -m bubble -i data_1000.txt -o result_bubble.txt
+python mathtool.py sort -m selection -i data_1000.txt -o result_selection.txt
+python mathtool.py sort -m insertion -i data_1000.txt -o result_insertion.txt
+python mathtool.py sort -m counting -i data_1000.txt -o result_counting.txt
+python mathtool.py sort -m bubble -i data_3000.txt -o result_bubble.txt
+python mathtool.py sort -m selection -i data_3000.txt -o result_selection.txt
+python mathtool.py sort -m insertion -i data_3000.txt -o result_insertion.txt
+python mathtool.py sort -m counting -i data_3000.txt -o result_counting.txt
+python mathtool.py sort -m bubble -i data_10000.txt -o result_bubble.txt
+python mathtool.py sort -m selection -i data_10000.txt -o result_selection.txt
+python mathtool.py sort -m insertion -i data_10000.txt -o result_insertion.txt
+python mathtool.py sort -m counting -i data_10000.txt -o result_counting.txt
+
+Количество  Метод       t1        t2        t3        Среднее
+      1000  bubble      0.041475  0.044012  0.043207  0.042898
+      1000  selection   0.024696  0.025035  0.028433  0.026055
+      1000  insertion   0.019980  0.020237  0.020188  0.020135
+      1000  counting    0.000091  0.000117  0.000093  0.000100
+      3000  bubble      0.412349  0.413480  0.409288  0.411706
+      3000  selection   0.222133  0.214025  0.216514  0.217557
+      3000  insertion   0.200509  0.197517  0.199599  0.199208
+      3000  counting    0.000278  0.000259  0.000255  0.000264
+     10000  bubble      4.745639  4.700824  4.795288  4.747250
+     10000  selection   2.528667  2.503844  2.458410  2.496974
+     10000  insertion   2.284632  2.279718  2.293740  2.286030
+     10000  counting    0.000717  0.000777  0.000868  0.000787
+
+Проверка результатов:
+Для каждого размера результаты всех четырёх методов и всех трёх повторений
+совпали побайтно; также проверены порядок и сохранение состава массива.
+SHA-256 общего результата для каждого размера:
+ 1000: e30ecef70322e61c788afe6a2b7b6531032e22a828f7eca00ac2f07d07ad4b00
+ 3000: f40b4047c97e0b18e46689b9afe9151c07e9e3f7653294f86358206a65300028
+10000: c8f20f7a2c5379966a09c9beccc070409254d8630f9b05a56861556ba271c3c9
+
+Файлы result_*.txt создаются командами замеров и не хранятся в репозитории.
+После запуска всех четырёх методов для одного размера сравнить результаты:
+Get-FileHash result_*.txt | Select-Object -ExpandProperty Hash
+После сравнения файлы result_*.txt можно удалить; таблица замеров сохраняется здесь.
+
+Выводы:
+1. Во всех трёх размерах быстрее всего сортировка подсчётом, затем вставки,
+   выбор и пузырёк. Это результат данных и реализаций данного эксперимента.
+2. При увеличении n с 1000 до 10000 время пузырька, выбора и вставок выросло
+   примерно в 95.8–113.5 раза. Это согласуется с O(n^2)
+   на случайных данных: десятикратный рост n даёт около стократного роста работы.
+3. Время подсчёта выросло примерно в 7.8 раза. Его сложность O(n + K),
+   где K = 201. При фиксированном небольшом диапазоне рост близок к линейному.
+4. Точные секунды зависят от компьютера, фоновой нагрузки и реализации.
+   Колебания особенно заметны на очень коротких операциях; поэтому выполнено
+   по три запуска, а выводы основаны на средних значениях.
