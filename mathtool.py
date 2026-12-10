@@ -24,6 +24,7 @@ def read_array(path=None):
         )
         lines = []
 
+        # Пустая строка, строка из пробелов или EOF завершают ввод массива.
         while True:
             try:
                 line = input()
@@ -39,6 +40,7 @@ def read_array(path=None):
 
     values = []
 
+    # После замены запятых одинаково разбираем все допустимые разделители.
     for word in text.replace(",", " ").split():
         try:
             values.append(int(word))
@@ -190,10 +192,12 @@ def handle_search(args):
     arrays.check_search_value(args.value)
 
     values = read_array(args.input)
+    # Двоичный поиск требует массива, упорядоченного по возрастанию.
     arrays.check_ascending(values)
 
     index = arrays.binary_search(values, args.value)
 
+    # Индекс 0 означает найденный первый элемент; отсутствие обозначает None.
     if index is None:
         print(
             f"Значение {args.value} не найдено.",
@@ -201,6 +205,7 @@ def handle_search(args):
         )
         return 1
 
+    # Пользователю показываем позицию с единицы, как требует методичка.
     print(
         f"Значение {args.value} имеет элемент "
         f"с индексом {index + 1}."

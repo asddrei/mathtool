@@ -14,6 +14,7 @@ def bubble(values, descending=False):
     """Сортирует список пузырьком на месте в заданном направлении."""
     n = len(values)
 
+    # После каждого прохода крайний элемент занимает своё место справа.
     for i in range(n - 1):
         swapped = False
 
@@ -22,6 +23,7 @@ def bubble(values, descending=False):
                 values[j], values[j + 1] = values[j + 1], values[j]
                 swapped = True
 
+        # Проход без обменов означает, что весь список уже упорядочен.
         if not swapped:
             break
 
@@ -30,12 +32,14 @@ def selection(values, descending=False):
     n = len(values)
 
     for i in range(n - 1):
+        # Ищем индекс лучшего элемента в оставшейся части списка.
         best = i
 
         for j in range(i + 1, n):
             if out_of_order(values[best], values[j], descending):
                 best = j
 
+        # Ставим найденный элемент на очередную позицию.
         values[i], values[best] = values[best], values[i]
 
 def insertion(values, descending=False):
@@ -43,13 +47,16 @@ def insertion(values, descending=False):
     n = len(values)
 
     for i in range(1, n):
+        # Сохраняем вставляемое значение перед сдвигами.
         current = values[i]
         j = i
 
+        # Освобождаем место, сдвигая элементы упорядоченной части вправо.
         while j > 0 and out_of_order(values[j - 1], current, descending):
             values[j] = values[j - 1]
             j -= 1
 
+        # Записываем сохранённое значение на найденное место.
         values[j] = current
 
 def counting(values, descending=False):
@@ -57,6 +64,7 @@ def counting(values, descending=False):
     # Подсчитываем количество каждого допустимого значения.
     counts = [0] * (MAX_VALUE - MIN_VALUE + 1)
 
+    # Смещение превращает значение MIN_VALUE в индекс 0.
     for value in values:
         counts[value - MIN_VALUE] += 1
 

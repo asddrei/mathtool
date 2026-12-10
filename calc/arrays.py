@@ -45,6 +45,7 @@ def check_fill_params(count, low, high):
 
 def fill(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
     """Возвращает список случайных целых чисел в заданных границах."""
+    # Начальное состояние задаём один раз перед генерацией всего списка.
     random.seed(seed)
     values = []
 
@@ -62,6 +63,7 @@ def check_search_value(value):
 
 def check_ascending(values):
     """Проверяет, что массив упорядочен по возрастанию."""
+    # Равные соседи допустимы; порядок нарушает только строгое убывание.
     for i in range(len(values) - 1):
         if values[i] > values[i + 1]:
             raise ValueError(
@@ -70,6 +72,7 @@ def check_ascending(values):
 
 def binary_search(values, target):
     """Возвращает индекс найденного значения или None."""
+    # Обе границы области поиска включены.
     left = 0
     right = len(values) - 1
 
@@ -79,6 +82,7 @@ def binary_search(values, target):
         if values[middle] == target:
             return middle
 
+        # Исключаем проверенную середину и неподходящую половину.
         if values[middle] < target:
             left = middle + 1
         else:
