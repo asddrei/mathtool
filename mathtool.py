@@ -2,7 +2,7 @@
 import sys
 
 import cli
-from calc import equation, integration, series, stats
+from calc import arrays, equation, integration, series, stats
 
 
 # ---------- вспомогательные функции ----------
@@ -11,6 +11,57 @@ def fmt(value):
     text = f"{value:.3f}"
     return "0.000" if text == "-0.000" else text
 
+
+def read_array(path=None):
+    """Читает массив из файла или с клавиатуры и проверяет данные."""
+    if path is not None:
+        with open(path, encoding="utf-8-sig") as handle:
+            text = handle.read()
+    else:
+        print(
+            "Введите целые числа. Для завершения — пустая строка:",
+            file=sys.stderr,
+        )
+        lines = []
+
+        while True:
+            try:
+                line = input()
+            except EOFError:
+                break
+
+            if not line.strip():
+                break
+
+            lines.append(line)
+
+        text = " ".join(lines)
+
+    values = []
+
+    for word in text.replace(",", " ").split():
+        try:
+            values.append(int(word))
+        except ValueError:
+            raise ValueError(
+                f"{word} не является целым числом"
+            ) from None
+
+    arrays.check_values(values)
+    return values
+
+def write_array(path, values):
+    """Записывает массив одной строкой в файл UTF-8."""
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(" ".join(str(value) for value in values) + "\n")
+
+def output_array(values, path=None):
+    """Выводит массив на экран или записывает его в файл."""
+    if path is None:
+        print(" ".join(str(value) for value in values))
+    else:
+        write_array(path, values)
+        print(f"Записано элементов: {len(values)} в файл {path}")
 
 # ---------- команда solve ----------
 def read_coefficient(name):
