@@ -323,7 +323,7 @@ mathtool solve: error: argument -a: invalid int value: 'abc'
 stdin: <пусто>
 stdout: <пусто>
 stderr:
-usage: mathtool [-h] {solve,stats,series,integrate} ...
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
 mathtool: error: unrecognized arguments: -x 1
 Код возврата: 2
  
@@ -363,17 +363,20 @@ stderr:
 Команда: py mathtool.py
 stdin: <пусто>
 stdout:
-usage: mathtool [-h] {solve,stats,series,integrate} ...
- 
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
+
 mathtool — расчёты над уравнениями и числовыми последовательностями
- 
+
 positional arguments:
-  {solve,stats,series,integrate}
+  {solve,stats,series,integrate,fill,sort,search}
     solve               решение уравнения A*x^2 + B*x + C = 0
     stats               показатели числовой последовательности
     series              сумма ряда
     integrate           численное интегрирование (левые прямоугольники)
- 
+    fill                генерация массива
+    sort                сортировка массива
+    search              двоичный поиск значения
+
 options:
   -h, --help            show this help message and exit
 stderr: <пусто>
@@ -383,17 +386,20 @@ stderr: <пусто>
 Команда: py mathtool.py --help
 stdin: <пусто>
 stdout:
-usage: mathtool [-h] {solve,stats,series,integrate} ...
- 
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
+
 mathtool — расчёты над уравнениями и числовыми последовательностями
- 
+
 positional arguments:
-  {solve,stats,series,integrate}
+  {solve,stats,series,integrate,fill,sort,search}
     solve               решение уравнения A*x^2 + B*x + C = 0
     stats               показатели числовой последовательности
     series              сумма ряда
     integrate           численное интегрирование (левые прямоугольники)
- 
+    fill                генерация массива
+    sort                сортировка массива
+    search              двоичный поиск значения
+
 options:
   -h, --help            show this help message and exit
 stderr: <пусто>
@@ -404,7 +410,7 @@ stderr: <пусто>
 stdin: <пусто>
 stdout:
 usage: mathtool series [-h] --func {sqplus,third} (--terms TERMS | --eps EPS)
- 
+
 options:
   -h, --help            show this help message and exit
   --func {sqplus,third}
@@ -419,8 +425,8 @@ stderr: <пусто>
 stdin: <пусто>
 stdout: <пусто>
 stderr:
-usage: mathtool [-h] {solve,stats,series,integrate} ...
-mathtool: error: argument command: invalid choice: 'badcmd' (choose from 'solve', 'stats', 'series', 'integrate')
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
+mathtool: error: argument command: invalid choice: 'badcmd' (choose from solve, stats, series, integrate, fill, sort, search)
 Код возврата: 2
  
 Тест 40
@@ -469,7 +475,7 @@ stderr:
 stdin: <пусто>
 stdout:
 usage: mathtool solve [-h] [-a A] [-b B] [-c C]
- 
+
 options:
   -h, --help  show this help message and exit
   -a A        коэффициент A (целое, по модулю не более 10000)
@@ -483,7 +489,7 @@ stderr: <пусто>
 stdin: <пусто>
 stdout:
 usage: mathtool stats [-h] [--input INPUT]
- 
+
 options:
   -h, --help     show this help message and exit
   --input INPUT  файл с числами (без него — стандартный ввод)
@@ -496,7 +502,7 @@ stdin: <пусто>
 stdout:
 usage: mathtool integrate [-h] --func {ratio,root} --from START --to END
                           --steps STEPS
- 
+
 options:
   -h, --help           show this help message and exit
   --func {ratio,root}  какую функцию интегрировать
@@ -512,7 +518,7 @@ stdin: <пусто>
 stdout: <пусто>
 stderr:
 usage: mathtool series [-h] --func {sqplus,third} (--terms TERMS | --eps EPS)
-mathtool series: error: argument --func: invalid choice: 'foo' (choose from 'sqplus', 'third')
+mathtool series: error: argument --func: invalid choice: 'foo' (choose from sqplus, third)
 Код возврата: 2
  
 Тест 49
@@ -522,7 +528,7 @@ stdout: <пусто>
 stderr:
 usage: mathtool integrate [-h] --func {ratio,root} --from START --to END
                           --steps STEPS
-mathtool integrate: error: argument --func: invalid choice: 'foo' (choose from 'ratio', 'root')
+mathtool integrate: error: argument --func: invalid choice: 'foo' (choose from ratio, root)
 Код возврата: 2
  
 Тест 50
@@ -576,7 +582,7 @@ mathtool series: error: the following arguments are required: --func
 stdin: <пусто>
 stdout: <пусто>
 stderr:
-usage: mathtool [-h] {solve,stats,series,integrate} ...
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
 mathtool: error: unrecognized arguments: -d 4
 Код возврата: 2
  
@@ -585,7 +591,7 @@ mathtool: error: unrecognized arguments: -d 4
 stdin: <пусто>
 stdout: <пусто>
 stderr:
-usage: mathtool [-h] {solve,stats,series,integrate} ...
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
 mathtool: error: unrecognized arguments: --extra 1
 Код возврата: 2
  
@@ -594,7 +600,7 @@ mathtool: error: unrecognized arguments: --extra 1
 stdin: <пусто>
 stdout: <пусто>
 stderr:
-usage: mathtool [-h] {solve,stats,series,integrate} ...
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
 mathtool: error: unrecognized arguments: --extra 1
 Код возврата: 2
  
@@ -603,7 +609,7 @@ mathtool: error: unrecognized arguments: --extra 1
 stdin: <пусто>
 stdout: <пусто>
 stderr:
-usage: mathtool [-h] {solve,stats,series,integrate} ...
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
 mathtool: error: unrecognized arguments: --extra 1
 Код возврата: 2
  
@@ -865,3 +871,467 @@ stdout: <пусто>
 stderr:
 ОШИБКА: пределы интегрирования должны быть конечными числами
 Код возврата: 1
+
+============================================================
+ОБРАБОТКА МАССИВОВ: ПРОВЕРКИ ПО ПУНКТУ 3.2
+============================================================
+Тесты 1–9 — примеры из таблицы методички.
+Тесты 10–33 — каждый метод в обоих направлениях на готовом, обратном
+и одноэлементном массиве. Повторы совмещены с готовым и обратным порядком.
+Тесты 34–40 — запись и повторяемость fill, ошибки параметров, данных и файлов.
+Тест 26 также проверяет ввод с клавиатуры.
+
+Входные файлы:
+example.txt: 24 -76 81 43 -5
+ascending.txt: -2, 1, 1, 3
+descending.txt: 3, 1, 1, -2
+single.txt: 7
+example_sorted.txt создаётся тестом 4; seed.txt — тестом 34.
+Запуски выполнять из корня проекта; код проверять через $LASTEXITCODE.
+<пустая строка> описывает нажатие Enter без чисел, а не буквальный текст.
+Формат сообщений argparse в прежних тестах может зависеть от версии Python.
+
+
+Массивы 1. Генерация с фиксированным seed
+
+Команда: python mathtool.py fill -c 5 --seed 42
+stdin: <пусто>
+stdout:
+63 -72 -94 89 -30
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 2. Недопустимое количество элементов
+
+Команда: python mathtool.py fill -c 0
+stdin: <пусто>
+stdout: <пусто>
+stderr:
+ОШИБКА: количество элементов вне диапазона 1..1000000
+Код возврата: 1
+
+
+Массивы 3. Сортировка пузырьком по возрастанию
+
+Команда: python mathtool.py sort -m bubble -i example.txt
+stdin: <пусто>
+stdout:
+-76 -5 24 43 81
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 4. Сортировка выбором с записью результата
+
+Команда: python mathtool.py sort -m selection -i example.txt -o example_sorted.txt
+stdin: <пусто>
+stdout:
+Записано элементов: 5 в файл example_sorted.txt
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+Содержимое example_sorted.txt:
+-76 -5 24 43 81
+
+
+Массивы 5. Сортировка вставками по возрастанию
+
+Команда: python mathtool.py sort -m insertion -i example.txt
+stdin: <пусто>
+stdout:
+-76 -5 24 43 81
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 6. Сортировка подсчётом по убыванию
+
+Команда: python mathtool.py sort -m counting -i example.txt --order desc
+stdin: <пусто>
+stdout:
+81 43 24 -5 -76
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 7. Поиск существующего значения
+
+Команда: python mathtool.py search -v 43 -i example_sorted.txt
+stdin: <пусто>
+stdout:
+Значение 43 имеет элемент с индексом 4.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 8. Поиск отсутствующего значения
+
+Команда: python mathtool.py search -v 15 -i example_sorted.txt
+stdin: <пусто>
+stdout: <пусто>
+stderr:
+Значение 15 не найдено.
+Код возврата: 1
+
+
+Массивы 9. Поиск в неупорядоченном массиве
+
+Команда: python mathtool.py search -v 43 -i example.txt
+stdin: <пусто>
+stdout: <пусто>
+stderr:
+ОШИБКА: массив не упорядочен по возрастанию
+Код возврата: 1
+
+
+Массивы 10. Готовый порядок и повторы: пузырёк по возрастанию
+
+Команда: python mathtool.py sort -m bubble -i ascending.txt --order asc
+stdin: <пусто>
+stdout:
+-2 1 1 3
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 11. Готовый порядок и повторы: пузырёк по убыванию
+
+Команда: python mathtool.py sort -m bubble -i ascending.txt --order desc
+stdin: <пусто>
+stdout:
+3 1 1 -2
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 12. Готовый порядок и повторы: выбор по возрастанию
+
+Команда: python mathtool.py sort -m selection -i ascending.txt --order asc
+stdin: <пусто>
+stdout:
+-2 1 1 3
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 13. Готовый порядок и повторы: выбор по убыванию
+
+Команда: python mathtool.py sort -m selection -i ascending.txt --order desc
+stdin: <пусто>
+stdout:
+3 1 1 -2
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 14. Готовый порядок и повторы: вставки по возрастанию
+
+Команда: python mathtool.py sort -m insertion -i ascending.txt --order asc
+stdin: <пусто>
+stdout:
+-2 1 1 3
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 15. Готовый порядок и повторы: вставки по убыванию
+
+Команда: python mathtool.py sort -m insertion -i ascending.txt --order desc
+stdin: <пусто>
+stdout:
+3 1 1 -2
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 16. Готовый порядок и повторы: подсчёт по возрастанию
+
+Команда: python mathtool.py sort -m counting -i ascending.txt --order asc
+stdin: <пусто>
+stdout:
+-2 1 1 3
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 17. Готовый порядок и повторы: подсчёт по убыванию
+
+Команда: python mathtool.py sort -m counting -i ascending.txt --order desc
+stdin: <пусто>
+stdout:
+3 1 1 -2
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 18. Обратный порядок и повторы: пузырёк по возрастанию
+
+Команда: python mathtool.py sort -m bubble -i descending.txt --order asc
+stdin: <пусто>
+stdout:
+-2 1 1 3
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 19. Обратный порядок и повторы: пузырёк по убыванию
+
+Команда: python mathtool.py sort -m bubble -i descending.txt --order desc
+stdin: <пусто>
+stdout:
+3 1 1 -2
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 20. Обратный порядок и повторы: выбор по возрастанию
+
+Команда: python mathtool.py sort -m selection -i descending.txt --order asc
+stdin: <пусто>
+stdout:
+-2 1 1 3
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 21. Обратный порядок и повторы: выбор по убыванию
+
+Команда: python mathtool.py sort -m selection -i descending.txt --order desc
+stdin: <пусто>
+stdout:
+3 1 1 -2
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 22. Обратный порядок и повторы: вставки по возрастанию
+
+Команда: python mathtool.py sort -m insertion -i descending.txt --order asc
+stdin: <пусто>
+stdout:
+-2 1 1 3
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 23. Обратный порядок и повторы: вставки по убыванию
+
+Команда: python mathtool.py sort -m insertion -i descending.txt --order desc
+stdin: <пусто>
+stdout:
+3 1 1 -2
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 24. Обратный порядок и повторы: подсчёт по возрастанию
+
+Команда: python mathtool.py sort -m counting -i descending.txt --order asc
+stdin: <пусто>
+stdout:
+-2 1 1 3
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 25. Обратный порядок и повторы: подсчёт по убыванию
+
+Команда: python mathtool.py sort -m counting -i descending.txt --order desc
+stdin: <пусто>
+stdout:
+3 1 1 -2
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 26. Один элемент и ввод с клавиатуры: пузырёк по возрастанию
+
+Команда: python mathtool.py sort -m bubble --order asc
+stdin:
+7
+<пустая строка>
+stdout:
+7
+Массив отсортирован.
+stderr:
+Введите целые числа. Для завершения — пустая строка:
+Код возврата: 0
+
+
+Массивы 27. Один элемент: пузырёк по убыванию
+
+Команда: python mathtool.py sort -m bubble -i single.txt --order desc
+stdin: <пусто>
+stdout:
+7
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 28. Один элемент: выбор по возрастанию
+
+Команда: python mathtool.py sort -m selection -i single.txt --order asc
+stdin: <пусто>
+stdout:
+7
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 29. Один элемент: выбор по убыванию
+
+Команда: python mathtool.py sort -m selection -i single.txt --order desc
+stdin: <пусто>
+stdout:
+7
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 30. Один элемент: вставки по возрастанию
+
+Команда: python mathtool.py sort -m insertion -i single.txt --order asc
+stdin: <пусто>
+stdout:
+7
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 31. Один элемент: вставки по убыванию
+
+Команда: python mathtool.py sort -m insertion -i single.txt --order desc
+stdin: <пусто>
+stdout:
+7
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 32. Один элемент: подсчёт по возрастанию
+
+Команда: python mathtool.py sort -m counting -i single.txt --order asc
+stdin: <пусто>
+stdout:
+7
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 33. Один элемент: подсчёт по убыванию
+
+Команда: python mathtool.py sort -m counting -i single.txt --order desc
+stdin: <пусто>
+stdout:
+7
+Массив отсортирован.
+stderr: <пусто>
+Код возврата: 0
+
+
+Массивы 34. fill: запись и повторяемость seed относительно теста 1
+
+Команда: python mathtool.py fill -c 5 --seed 42 -o seed.txt
+stdin: <пусто>
+stdout:
+Записано элементов: 5 в файл seed.txt
+stderr: <пусто>
+Код возврата: 0
+Содержимое seed.txt:
+63 -72 -94 89 -30
+Числа должны совпасть с выводом теста 1: количество и seed одинаковы.
+
+
+Массивы 35. fill: нижняя граница больше верхней
+
+Команда: python mathtool.py fill -c 5 --min 10 --max -10
+stdin: <пусто>
+stdout: <пусто>
+stderr:
+ОШИБКА: нижняя граница больше верхней
+Код возврата: 1
+
+
+Массивы 36. sort: пустой ввод
+
+Команда: python mathtool.py sort -m bubble
+stdin: <пустая строка>
+stdout: <пусто>
+stderr:
+Введите целые числа. Для завершения — пустая строка:
+ОШИБКА: количество элементов вне диапазона 1..1000000
+Код возврата: 1
+
+
+Массивы 37. sort: нецелый элемент
+
+Команда: python mathtool.py sort -m bubble
+stdin:
+1 abc 3
+<пустая строка>
+stdout: <пусто>
+stderr:
+Введите целые числа. Для завершения — пустая строка:
+ОШИБКА: abc не является целым числом
+Код возврата: 1
+
+
+Массивы 38. sort: элемент вне диапазона
+
+Команда: python mathtool.py sort -m counting
+stdin:
+1 101 3
+<пустая строка>
+stdout: <пусто>
+stderr:
+Введите целые числа. Для завершения — пустая строка:
+ОШИБКА: значение 101 вне диапазона -100..100
+Код возврата: 1
+
+
+Массивы 39. sort: отсутствующий входной файл
+
+Команда: python mathtool.py sort -m bubble -i missing_array.txt
+stdin: <пусто>
+stdout: <пусто>
+stderr:
+ОШИБКА: файл не открывается: missing_array.txt
+Код возврата: 1
+Перед проверкой убедиться, что missing_array.txt отсутствует.
+
+
+Массивы 40. sort: невозможность записи результата
+
+Команда: python mathtool.py sort -m bubble -i example.txt -o calc
+stdin: <пусто>
+stdout: <пусто>
+stderr:
+ОШИБКА: файл не открывается: calc
+Код возврата: 1
+calc — существующий каталог, а не выходной файл.
